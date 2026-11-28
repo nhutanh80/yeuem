@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>Our Little Love ♡</title>
+<style>
+  :root{
+    --pink:#ff8fb1; --rose:#f45f91; --cream:#fff8fb; --ink:#75475a;
+    --soft:#ffe1eb; --shadow:0 18px 55px rgba(194,91,130,.18);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; overflow-x:hidden; color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(circle at 12% 18%,#ffe0eb 0 2px,transparent 3px),
+      radial-gradient(circle at 82% 26%,#ffd4e3 0 3px,transparent 4px),
+      linear-gradient(135deg,#fff8fb,#ffeaf2 48%,#fff5f8);
+    background-size:90px 90px,120px 120px,auto;
+  }
+  button{font:inherit}
+  .floating{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .float{position:absolute;bottom:-50px;color:#f5a4bf;opacity:.55;animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+  .wrap{position:relative;z-index:1;width:min(960px,92vw);margin:auto;padding:42px 0 56px;text-align:center}
+  .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:#cf7898;font-weight:700}
+  h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.1rem,6vw,4rem);margin:12px 0 8px;color:#b94e78}
+  .subtitle{margin:0 auto 28px;color:#a56c82;max-width:520px;line-height:1.7}
+  .stage{min-height:350px;display:grid;place-items:center;position:relative}
+  .heart-button{border:0;background:transparent;cursor:pointer;position:relative;width:210px;height:210px;display:grid;place-items:center;filter:drop-shadow(0 16px 22px rgba(220,83,133,.25));transition:transform .35s}
+  .heart-button:hover{transform:scale(1.06)}
+  .heart-button:focus-visible{outline:3px solid #d95e8e;outline-offset:10px;border-radius:30px}
+  .heart{font-size:150px;line-height:1;color:#f477a0;display:block;animation:heartbeat 1.45s ease-in-out infinite;transform-origin:center}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.07)}}
+  .heart-label{position:absolute;color:white;font-weight:800;font-size:1rem;text-shadow:0 1px 5px #d44c7c;top:52%;left:50%;transform:translate(-50%,-50%);white-space:nowrap}
+  .hint{margin-top:-14px;color:#b77b91;font-size:.9rem;animation:softPulse 2s infinite}
+  @keyframes softPulse{50%{opacity:.55}}
+  .content{display:none;opacity:0;transform:translateY(25px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .content.show{display:block}
+  .content.visible{opacity:1;transform:translateY(0) scale(1)}
+  .intro-card{background:rgba(255,255,255,.76);border:1px solid #fff;box-shadow:var(--shadow);border-radius:28px;padding:clamp(22px,4vw,38px);backdrop-filter:blur(12px)}
+  .message{font-family:Georgia,serif;font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.55;color:#a74470;margin:8px auto 18px;max-width:700px}
+  .timer-title{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:#bd7792;font-weight:700}
+  .timer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+  .time-box{min-width:88px;padding:13px 12px;background:#fff0f5;border:1px solid #ffdae7;border-radius:18px}
+  .time-box strong{display:block;font-size:1.55rem;color:#cf5d88;font-variant-numeric:tabular-nums}
+  .time-box span{font-size:.72rem;color:#a97589}
+  .since{font-size:.82rem;color:#ad8091;margin:10px 0 0}
+  .gallery-title{font-family:Georgia,serif;font-weight:500;font-size:2rem;color:#b94e78;margin:38px 0 6px}
+  .gallery-note{color:#ad8091;font-size:.9rem;margin:0 0 20px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px}
+  .photo{background:white;padding:9px 9px 15px;border-radius:17px;box-shadow:0 10px 28px rgba(180,91,126,.14);transform:rotate(var(--tilt));transition:transform .35s,box-shadow .35s}
+  .photo:hover{transform:translateY(-7px) rotate(0deg);box-shadow:0 16px 35px rgba(180,91,126,.22)}
+  .photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:11px;background:#ffe6ef}
+  .photo figcaption{font-family:Georgia,serif;color:#a85e7b;margin-top:10px}
+  .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+  .pill{border:0;border-radius:999px;padding:11px 19px;background:#f47fa5;color:white;cursor:pointer;box-shadow:0 7px 17px #f5b6ca;transition:.2s}
+  .pill:hover{transform:translateY(-2px);background:#e96896}
+  .pill.secondary{background:white;color:#bd5d83;border:1px solid #ffd1e0;box-shadow:none}
+  .footer{margin-top:34px;font-size:.82rem;color:#b98b9c}
+  .sparkle{display:inline-block;color:#f1a0bc;margin:0 7px}
+  @media(max-width:520px){.wrap{padding-top:30px}.stage{min-height:290px}.heart-button{transform:scale(.88)}.heart-button:hover{transform:scale(.93)}.time-box{min-width:72px;padding:10px 8px}.time-box strong{font-size:1.25rem}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="floating" id="floating"></div>
+<main class="wrap">
+  <div class="eyebrow">a little place for us</div>
+  <h1>Our Little Love <span class="sparkle">♡</span></h1>
+  <p class="subtitle">Có một điều dễ thương đang chờ được mở ra…</p>
+
+  <section class="stage" id="stage" aria-label="Mở trái tim">
+    <button class="heart-button" id="openHeart" aria-label="Nhấn để mở trái tim">
+      <span class="heart">♥</span>
+      <span class="heart-label">OPEN ME</span>
+    </button>
+  </section>
+  <p class="hint" id="hint">Chạm vào trái tim nhé ♡</p>
+
+  <section class="content" id="content">
+    <div class="intro-card">
+      <div class="eyebrow">to my favorite person</div>
+      <p class="message" id="message"></p>
+      <div class="timer-title">Chúng ta đã có nhau được</div>
+      <div class="timer" aria-live="off">
+        <div class="time-box"><strong id="days">0</strong><span>NGÀY</span></div>
+        <div class="time-box"><strong id="hours">00</strong><span>GIỜ</span></div>
+        <div class="time-box"><strong id="minutes">00</strong><span>PHÚT</span></div>
+        <div class="time-box"><strong id="seconds">00</strong><span>GIÂY</span></div>
+      </div>
+      <p class="since">Bắt đầu từ ngày 04/04/2026 · từng khoảnh khắc đều đáng yêu</p>
+    </div>
+
+    <h2 class="gallery-title">Our little memories ♡</h2>
+    <p class="gallery-note">Một vài khoảnh khắc muốn cất giữ thật lâu</p>
+    <div class="gallery" id="gallery"></div>
+    <div class="actions">
+      <button class="pill" id="moreLove">Gửi thêm yêu thương ✨</button>
+      <button class="pill secondary" id="backTop">Về trái tim ↑</button>
+    </div>
+  </section>
+  <div class="footer">made with ♡ · always and forever</div>
+</main>
+<script>
+/* ===================== TÙY CHỈNH Ở ĐÂY =====================
+   1) Đặt ảnh cùng thư mục với file HTML, đặt tên img1.jpg, img2.jpg...
+   2) Nếu ảnh là PNG/WebP, sửa phần extension trong imageList.
+   3) Sửa lời nhắn trong loveMessages.
+*/
+const START_DATE = new Date(2026, 3, 4, 0, 0, 0); // 04/04/2026 (tháng 3 = tháng 4)
+const loveMessages = [
+  "Cảm ơn vì đã xuất hiện và làm cho những ngày bình thường trở nên thật đặc biệt. Mong rằng chúng ta sẽ còn tạo thêm thật nhiều kỷ niệm đẹp nhé! ♡",
+  "Không cần điều gì quá lớn lao, chỉ mong mỗi ngày đều có một chút bình yên, một chút vui vẻ và thật nhiều yêu thương dành cho nhau. 🌷",
+  "Nếu mỗi khoảnh khắc đẹp là một vì sao, thì câu chuyện của chúng ta chắc chắn sẽ có cả một bầu trời lấp lánh. ✨"
+];
+const imageList = [
+  {src:"img1.jpg", caption:"Một ngày thật đáng nhớ ♡"},
+  {src:"img2.jpg", caption:"Những điều nhỏ xinh 🌷"},
+  {src:"img3.jpg", caption:"Cất giữ khoảnh khắc này"},
+  {src:"img4.jpg", caption:"To be continued…"}
+];
+/* ========================================================== */
+
+const messageEl = document.getElementById("message");
+messageEl.textContent = loveMessages[0];
+const gallery = document.getElementById("gallery");
+imageList.forEach((item, index) => {
+  const figure = document.createElement("figure");
+  figure.className = "photo";
+  figure.style.setProperty("--tilt", `${index % 2 ? 1.5 : -1.5}deg`);
+  const img = document.createElement("img");
+  img.src = item.src;
+  img.alt = item.caption;
+  img.loading = "lazy";
+  img.onerror = () => {
+    img.alt = `Chưa tìm thấy ${item.src} — hãy thêm ảnh vào cùng thư mục với file HTML`;
+    img.style.objectFit = "contain";
+    img.style.padding = "20px";
+    img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 350"><rect width="500" height="350" rx="24" fill="#ffe6ef"/><text x="250" y="165" text-anchor="middle" font-size="34" fill="#c66b8d">♡ ${item.src}</text><text x="250" y="210" text-anchor="middle" font-size="18" fill="#ad8091">Thêm ảnh vào thư mục nhé!</text></svg>`
+    );
+  };
+  const caption = document.createElement("figcaption");
+  caption.textContent = item.caption;
+  figure.append(img, caption);
+  gallery.appendChild(figure);
+});
+
+function updateTimer(){
+  const now = new Date();
+  let diff = Math.max(0, now - START_DATE);
+  const totalSeconds = Math.floor(diff / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  document.getElementById("days").textContent = days.toLocaleString("vi-VN");
+  document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+}
+updateTimer();
+setInterval(updateTimer, 1000);
+
+document.getElementById("openHeart").addEventListener("click", () => {
+  const button = document.getElementById("openHeart");
+  button.style.transition = "transform .55s ease, opacity .55s ease";
+  button.style.transform = "scale(1.8)";
+  button.style.opacity = "0";
+  document.getElementById("hint").style.opacity = "0";
+  setTimeout(() => {
+    document.getElementById("stage").style.display = "none";
+    document.getElementById("hint").style.display = "none";
+    const content = document.getElementById("content");
+    content.classList.add("show");
+    requestAnimationFrame(() => requestAnimationFrame(() => content.classList.add("visible")));
+    content.scrollIntoView({behavior:"smooth",block:"start"});
+  }, 430);
+});
+
+let messageIndex = 0;
+document.getElementById("moreLove").addEventListener("click", () => {
+  messageIndex = (messageIndex + 1) % loveMessages.length;
+  messageEl.animate([{opacity:1,transform:"translateY(0)"},{opacity:0,transform:"translateY(8px)"}],{duration:180,fill:"forwards"}).onfinish = () => {
+    messageEl.textContent = loveMessages[messageIndex];
+    messageEl.animate([{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"translateY(0)"}],{duration:350,fill:"forwards"});
+  };
+});
+document.getElementById("backTop").addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+
+const floating = document.getElementById("floating");
+for(let i=0;i<18;i++){
+  const el=document.createElement("span");
+  el.className="float";
+  el.textContent=["♡","♥","✦","✿"][i%4];
+  el.style.left=(Math.random()*100)+"%";
+  el.style.fontSize=(12+Math.random()*20)+"px";
+  el.style.animationDuration=(12+Math.random()*15)+"s";
+  el.style.animationDelay=(-Math.random()*20)+"s";
+  floating.appendChild(el);
+}
+</script>
+</body>
+</html>
